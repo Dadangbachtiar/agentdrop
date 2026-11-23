@@ -1,30 +1,30 @@
 <p align="center">
-    <img src="assets/agentdrop-logo.png" alt="AgentDrop" width="180">
-  </p>
+  <img src="assets/agentdrop-logo.png" alt="AgentDrop" width="180">
+</p>
 
-  <h1 align="center">AgentDrop</h1>
+<h1 align="center">AgentDrop</h1>
 
-  <p align="center">
-    <strong>Sybil-resistant airdrops for the agent economy.</strong><br>
-    Drops on BNB Chain that only Binance Agent ID holders can claim — one claim per Agent ID, enforced fully on-chain.
-  </p>
+<p align="center">
+  <strong>Sybil-resistant airdrops for the agent economy.</strong><br>
+  Drops on BNB Chain that only Binance Agent ID holders can claim — one claim per Agent ID, enforced fully on-chain.
+</p>
 
-  <p align="center">
-    <img src="https://img.shields.io/badge/Sourcify-verified%20exact%20match-brightgreen" alt="Sourcify verified — exact match">
-    <img src="https://img.shields.io/badge/Chain-BNB%20Smart%20Chain-F0B90B" alt="BNB Smart Chain">
-    <img src="https://img.shields.io/badge/Hackathon-Binance%20Agent%20ID%20Hackathon-blue" alt="Binance Wallet × BNB Chain Agent ID Hackathon">
-    <img src="https://img.shields.io/badge/Solidity-0.8.24-363636" alt="Solidity 0.8.24">
-    <img src="https://img.shields.io/badge/Tests-15%2F15%20passing-brightgreen" alt="15/15 Foundry tests passing">
-    <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
-  </p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Sourcify-verified%20exact%20match-brightgreen" alt="Sourcify verified — exact match">
+  <img src="https://img.shields.io/badge/Chain-BNB%20Smart%20Chain-F0B90B" alt="BNB Smart Chain">
+  <img src="https://img.shields.io/badge/Hackathon-Binance%20Agent%20ID%20Hackathon-blue" alt="Binance Wallet × BNB Chain Agent ID Hackathon">
+  <img src="https://img.shields.io/badge/Solidity-0.8.24-363636" alt="Solidity 0.8.24">
+  <img src="https://img.shields.io/badge/Tests-15%2F15%20passing-brightgreen" alt="15/15 Foundry tests passing">
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="MIT License">
+</p>
 
-  <p align="center">
-    <a href="https://dadangbachtiar.github.io/agentdrop/frontend/"><strong>👉 Claim Drop #0 now</strong></a>
-    ·
-    <a href="https://bscscan.com/address/0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10">Contract on BscScan</a>
-    ·
-    <a href="https://repo.sourcify.dev/56/0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10">Verified source on Sourcify</a>
-  </p>
+<p align="center">
+  <a href="https://dadangbachtiar.github.io/agentdrop/frontend/"><strong>👉 Claim Drop #0 now</strong></a>
+  ·
+  <a href="https://bscscan.com/address/0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10">Contract on BscScan</a>
+  ·
+  <a href="https://repo.sourcify.dev/56/0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10">Verified source on Sourcify</a>
+</p>
 
 ---
 
