@@ -81,3 +81,54 @@
   | **Claim page** | https://dadangbachtiar.github.io/agentdrop/frontend/ |
   | **AgentDrop contract** | [`0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10`](https://bscscan.com/address/0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10) |
   | **Verified source (Sourcify, exact match)** | https://repo.sourcify.dev/56/0xaF37d6b276B6423ac6AC491f3B56e197Dc386F10 |
+| **Agent ID NFT (the gate)** | [`0x60B9262456De011F7d15a54CdD8c48BAAA8b022F`](https://bscscan.com/address/0x60B9262456De011F7d15a54CdD8c48BAAA8b022F) (SPACE ID Agent ID) |
+| **Deploy tx** | https://bscscan.com/tx/0x76ec06f8cdc48dd25d0d4617f9440ec18305e3c9c4fc6601e490676dcfe5b063 |
+| **First real claim (proof)** | https://bscscan.com/tx/0x6d521fd486c5f5183551841df8297a9ec2fe701a4b343c8d2eaf0965199e7e79 |
+
+## How the gate works (architecture in brief)
+
+Agent ID names live in an ERC-721 contract deployed by SPACE ID for Binance Wallet. For a name like `dbachtiar.ai`, the tokenId is `uint256(keccak256("dbachtiar"))`.
+
+`AgentDrop.claim(dropId, agentTokenId)`:
+
+1. requires `agentIdNft.ownerOf(agentTokenId) == msg.sender` — you can only claim with *your own* Agent ID (a forged tokenId reverts inside `ownerOf`);
+2. records the claim under `(dropId, agentTokenId)` plus a second lock per address;
+3. pays out exactly one slot. A second claim with the same Agent ID always reverts.
+
+Supporting pieces:
+
+- `createDropBNB` / `createDropERC20` — owner-curated drops; ERC-20 pools are pulled with balance-delta verification so fee-on-transfer tokens can't underfund a drop.
+- Safety: reentrancy guard + checks-effects-interactions on every payout path, `pause`/`unpause`, `withdrawUnclaimed` (refund of unclaimed pool after deadline), `emergencyWithdraw` (owner recovery, only while paused).
+- Explicit `initialOwner` constructor argument — deployments run through the CREATE2 deterministic proxy, so `msg.sender` must never be trusted as owner (v1 of this contract proved why; see [DEPLOYMENT.md](DEPLOYMENT.md)).
+- Frontend: a single static HTML file (ethers.js, no backend) that detects Agent ID ownership, resolves `.ai` names to tokenIds, and verifies eligibility in the browser before enabling the claim button.
+- Eligibility helpers for other UIs: `hasAgentId(address)` and `isEligible(dropId, agentTokenId)`.
+
+Full transaction record: [DEPLOYMENT.md](DEPLOYMENT.md) · Research behind the gate: [RESEARCH.md](RESEARCH.md)
+
+## Tests
+
+Foundry suite, **15/15 passing** — holder claims once (BNB + ERC-20), second claim reverts (same Agent ID *and* same address with a second token), non-holder reverts (someone else's token and forged token), deadline / sold-out / pause behaviour, owner-only gates, exact-value funding, unclaimed refund, emergency withdraw rules.
+
+```bash
+forge install foundry-rs/forge-std --no-git  # or clone into lib/forge-std
+forge test
+```
+
+## Repository layout
+
+```
+contracts/AgentDrop.sol   the contract (self-contained, no external imports)
+test/                     Foundry tests + mocks
+frontend/index.html       static claim UI
+RESEARCH.md               how the official on-chain Agent ID check was identified & proven
+DEPLOYMENT.md             addresses, tx hashes, cost accounting
+SUBMISSION.md             hackathon submission pack (ready to paste)
+```
+
+## Built for the Agent ID Hackathon
+
+AgentDrop was built by team **dbachtiar.ai** for the **Binance Wallet × BNB Chain Agent ID Hackathon** (submission deadline 9 December 2026, 08:00 UTC). Agent ID is not decoration here — it *is* the access-control and identity layer of the product. The same gate pattern generalises to Agent-ID-exclusive launchpad rounds, gated mints, protocol user seeding, and agent-only governance.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
