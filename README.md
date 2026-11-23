@@ -45,12 +45,12 @@ AgentDrop removes the server from the equation entirely. Every drop is gated by 
 |---|---|
 | **Reward per claim** | 0.00001 BNB |
 | **Total slots** | 30 |
-| **Claimed so far** | 15 |
-| **Slots remaining** | **15** |
+| **Claimed so far** | 25 |
+| **Slots remaining** | **5** |
 | **Deadline** | **9 December 2026, 08:00 UTC (15:00 WIB)** |
 | **Requirement** | Hold a Binance Agent ID (`.ai` name) |
 
-> Drop #0 is a live proof of the gate: a real pool, on mainnet, claimable right now by any genuine Agent ID holder. When the 15 remaining slots are gone — or the deadline hits — they're gone.
+> Drop #0 is a live proof of the gate: a real pool, on mainnet, claimable right now by any genuine Agent ID holder. When the 5 remaining slots are gone — or the deadline hits — they're gone.
 
 ## How to claim (3 steps)
 
